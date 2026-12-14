@@ -11,12 +11,12 @@ import android.os.LocaleList
 object AppLanguage {
 
     /** 选项对应的语言标签；空串表示跟随系统。顺序与 [nativeNames] 下标一致。 */
-    val tags: List<String> = listOf("", "en", "fr", "zh-CN")
+    val tags: List<String> = listOf("", "en", "fr", "de", "zh-CN")
 
     /**
      * 各语言以其自身语言书写的名称（不翻译）。下标 0（跟随系统）由调用方填入本地化文本。
      */
-    val nativeNames: List<String> = listOf("", "English", "Français", "简体中文")
+    val nativeNames: List<String> = listOf("", "English", "Français", "Deutsch", "简体中文")
 
     private fun manager(context: Context): LocaleManager? =
         context.getSystemService(LocaleManager::class.java)
@@ -35,7 +35,8 @@ object AppLanguage {
         return when (tag.substringBefore('-').lowercase()) {
             "en" -> 1
             "fr" -> 2
-            "zh" -> 3
+            "de" -> 3
+            "zh" -> 4
             else -> 0
         }
     }
