@@ -22,6 +22,11 @@ android {
         }
     }
 
+    androidResources {
+        // 生成 localeConfig，使应用出现在 Android 13+ 系统「应用语言」设置中（values/ 为英文，另有 zh / fr）
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
