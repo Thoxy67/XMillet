@@ -43,6 +43,17 @@ class TxTest {
     }
 
     @Test
+    fun multiLevelNestedArgsRoundTrip() {
+        val leaf = Tx.of("leaf", "x", "y")
+        val mid = Tx.of("mid", leaf, "z")
+        val outer = Tx.parse(Tx.of("outer", mid, "tail"))!!
+        assertEquals(listOf(mid, "tail"), outer.args)
+        val parsedMid = Tx.parse(outer.args[0])!!
+        assertEquals(listOf(leaf, "z"), parsedMid.args)
+        assertEquals(listOf("x", "y"), Tx.parse(parsedMid.args[0])!!.args)
+    }
+
+    @Test
     fun survivesPipeSanitizingCodecs() {
         val encoded = Tx.of("k", "v")
         val sanitized = encoded.replace('|', '/').replace('\n', ' ').trim()

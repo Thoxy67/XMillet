@@ -112,7 +112,7 @@
     <string name="policy_hot_reload_unsupported">当前框架不支持 API 102 热重载</string>
     <string name="policy_hot_reload_in_progress">目标进程正在热重载中，请稍候</string>
     <string name="policy_hot_reload_no_target">未发现可热重载的目标进程</string>
-    <string name="policy_hot_reload_partial">热重载完成 %1$d/%2$d，未完成: %3$s</string>
+    <string name="policy_hot_reload_partial">热重载完成 %1$s/%2$s，未完成: %3$s</string>
     <string name="policy_oom_no_change">不改动</string>
     <string name="policy_toast_template_created">已创建模板「%1$s」</string>
     <string name="policy_toast_template_save_failed">模板保存失败：名称或策略组合无效</string>
@@ -198,10 +198,10 @@
         <item quantity="other">%1$d 个应用恢复系统省电策略失败，已保留免冻白名单</item>
     </plurals>
     <plurals name="policy_hot_reload_done">
-        <item quantity="other">已热重载 %2$d/%1$d 个目标进程</item>
+        <item quantity="other">已热重载 %2$s/%1$d 个目标进程</item>
     </plurals>
     <plurals name="policy_hot_reload_done_ongoing">
-        <item quantity="other">已热重载 %2$d/%1$d 个目标进程，%3$d 个正在进行中</item>
+        <item quantity="other">已热重载 %2$s/%1$d 个目标进程，%3$s 个正在进行中</item>
     </plurals>
     <plurals name="policy_apply_result_unchanged">
         <item quantity="other">，%1$d 个无需变更</item>

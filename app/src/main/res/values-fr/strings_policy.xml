@@ -112,7 +112,7 @@
     <string name="policy_hot_reload_unsupported">Le framework actuel ne prend pas en charge le rechargement à chaud de l\'API 102</string>
     <string name="policy_hot_reload_in_progress">Rechargement à chaud des processus cibles en cours, veuillez patienter</string>
     <string name="policy_hot_reload_no_target">Aucun processus cible à recharger à chaud</string>
-    <string name="policy_hot_reload_partial">Rechargement à chaud terminé %1$d/%2$d, inachevé : %3$s</string>
+    <string name="policy_hot_reload_partial">Rechargement à chaud terminé %1$s/%2$s, inachevé : %3$s</string>
     <string name="policy_oom_no_change">Inchangé</string>
     <string name="policy_toast_template_created">Modèle « %1$s » créé</string>
     <string name="policy_toast_template_save_failed">Échec de l\'enregistrement du modèle : nom ou combinaison de stratégies invalide</string>
@@ -206,14 +206,14 @@
         <item quantity="other">Échec de la restauration de la stratégie d\'économie de batterie du système pour %1$d applications ; conservées dans la liste blanche anti-gel</item>
     </plurals>
     <plurals name="policy_hot_reload_done">
-        <item quantity="one">%2$d/%1$d processus cible rechargé à chaud</item>
-        <item quantity="many">%2$d/%1$d processus cibles rechargés à chaud</item>
-        <item quantity="other">%2$d/%1$d processus cibles rechargés à chaud</item>
+        <item quantity="one">%2$s/%1$d processus cible rechargé à chaud</item>
+        <item quantity="many">%2$s/%1$d processus cibles rechargés à chaud</item>
+        <item quantity="other">%2$s/%1$d processus cibles rechargés à chaud</item>
     </plurals>
     <plurals name="policy_hot_reload_done_ongoing">
-        <item quantity="one">%2$d/%1$d processus cible rechargé à chaud, %3$d encore en cours</item>
-        <item quantity="many">%2$d/%1$d processus cibles rechargés à chaud, %3$d encore en cours</item>
-        <item quantity="other">%2$d/%1$d processus cibles rechargés à chaud, %3$d encore en cours</item>
+        <item quantity="one">%2$s/%1$d processus cible rechargé à chaud, %3$s encore en cours</item>
+        <item quantity="many">%2$s/%1$d processus cibles rechargés à chaud, %3$s encore en cours</item>
+        <item quantity="other">%2$s/%1$d processus cibles rechargés à chaud, %3$s encore en cours</item>
     </plurals>
     <plurals name="policy_apply_result_unchanged">
         <item quantity="one">, %1$d sans changement nécessaire</item>

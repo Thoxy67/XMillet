@@ -13,7 +13,7 @@ package io.github.univers629.millet.core
  *   `\uE001<资源名>[\uE003<参数>]*`             → getString(资源名, 参数…)
  *   `\uE002<资源名>\uE003<数量>[\uE003<参数>]*` → getQuantityString(资源名, 数量, 参数…)
  *
- * 参数本身也可以是 Tx 编码字符串（支持一层嵌套），解析时递归处理。
+ * 参数本身也可以是 Tx 编码字符串（支持多层嵌套），解析时递归处理。
  * 资源一律**按名称**查找而非 R id：Hook 侧在重启 / 热重载前可能仍运行旧版 dex，
  * 而 R id 在不同构建之间并不稳定。
  * 不带标记的普通字符串解析结果即其本身，因此原始值（包名、数字、旧版数据）可共用同一字段。
@@ -56,10 +56,40 @@ object Tx {
         }
     }
 
-    // 嵌套的 Tx 参数内含 SEP，需要转义，保证外层只按顶层拆分。
-    private const val NESTED_SEP: Char = '\uE004'
+    // 嵌套参数中的 ESC 与 SEP 依次转义，保证任意嵌套深度下外层只按顶层 SEP 拆分。
+    private const val ESC: Char = '\uE004'
+    private const val ESC_SEP: Char = '\uE005'
 
-    private fun sanitizeArg(a: Any?): String = a.toString().replace(SEP, NESTED_SEP)
+    private fun sanitizeArg(a: Any?): String = buildString {
+        for (ch in a.toString()) {
+            when (ch) {
+                ESC -> append(ESC).append(ESC)
+                SEP -> append(ESC).append(ESC_SEP)
+                else -> append(ch)
+            }
+        }
+    }
 
-    private fun unescapeArg(a: String): String = a.replace(NESTED_SEP, SEP)
+    private fun unescapeArg(a: String): String = buildString(a.length) {
+        var i = 0
+        while (i < a.length) {
+            val ch = a[i]
+            if (ch == ESC && i + 1 < a.length) {
+                when (a[i + 1]) {
+                    ESC -> {
+                        append(ESC)
+                        i += 2
+                        continue
+                    }
+                    ESC_SEP -> {
+                        append(SEP)
+                        i += 2
+                        continue
+                    }
+                }
+            }
+            append(ch)
+            i++
+        }
+    }
 }
